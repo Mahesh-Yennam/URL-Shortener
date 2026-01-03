@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Shortener</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="title-section">
+      <span>URL Shortener</span>
+    </div>
+    <div class="shorten-section">
+      <form action="/shorten" method="POST">
+        <input type="url" name="originalUrl" placeholder="Enter URL to shorten" required>
+        <button type="submit">Shorten</button>
+      </form>
+    </div>
+    <div class="url-section">
+      <table>
+        <thead>
+          <tr>
+            <th>Original URL</th>
+            <th>Shortened URL</th>
+            <th>Clicks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% urls.forEach(function(url) { %>
+            <tr>
+              <td>
+                <a href="<%= url.originalUrl %>" target="_blank">
+                  <%= url.originalUrl %>
+                </a>
+              </td>
+              <td>
+                <a href="<%= url.shortUrl %>" target="_blank">
+                  <%= url.shortUrl %>
+                </a>
+              </td>
+              <td>
+                <%= url.clicks %>
+              </td>
+            </tr>
+            <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+
+</html>
